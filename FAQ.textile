@@ -1,0 +1,116 @@
+h2. 一般的 FAQ
+
+* "このプロジェクトのゴールは何ですか？":#goals
+* "何を @lens@ に含めるかはどうやって決めているんですか？":#scope
+* "lens-core パッケージを個別に抜き出すつもりはありますか？":#lens-core
+* "@fclabels@ や @data-lens@ ではあなたにとって十分ではなかったのですか？":#good-enough
+
+h2. リソース
+
+* "レンズについて学ぶには何を見たらいいですか？":#lens-resources
+* "このパッケージは "Bananas, Lenses, Envelopes and Barbed Wire" とどういう関係があるのですか？":#bananas
+
+h2. 利用のガイドライン
+
+* "どのような場合に関数では無く @Getter@ を定義したり使ったりすればいですか？":#using-getters
+* "このパッケージ自体に依存せずレンズをビルドするにはどうすればいいですか？":#lenscrafting
+
+***
+
+h3=. 一般的 FAQ
+
+h4. <a name="goals">Q:</a> このプロジェクトのゴールは何ですか？このプロジェクトは何のためにあるのですか？
+
+*A:* @lens@ ライブラリは、あなたが Haskell でどう使うのかすでに知っている抽象概念をより組み合わせやすい形で提供するためにあります。ほぼ全ての Haskell プログラマは関手・関数や @Foldable@, @Traversable@ コンテナをどう扱うのか心得ているでしょう――私たちは、それらを組み合わせて、そうして出来たものを、これらの概念を単相的な「コンテナ」へと特殊化したもの（ @Text@ や @ByteString@ など）と共に扱うための、語彙集を提供しているに過ぎないのです。
+
+@lens@ のゴールの一つはあらゆる種類の純粋データを読み書きし、扱うための一貫した語彙集を提供しながら、あなたのコードを法則に基づいて推論できる力も兼ね備えることです。
+
+h4. <a name="scope">Q:</a> 何を @lens@ に含めるかはどうやって決めているんですか？
+
+*A:* 通例、 @lens@ は Haskell Platform にない<b>か<b/>それ自体の機能を実装するのに必要となっているようなパッケージ依存を含めないようにしています。
+
+ですが、私たちは範囲に実際に入るあらゆるものを扱うための便利な道具を提供する「バッテリー込の」APIを提供しようとしてきたのであり、別の手段を使おうとするとパフォーマンスに悪影響があったり、依存関係が小さくライブラリの一般性に大きな影響があるときには、これらの路線から外れてきました。
+
+h4. <a name="lens-core">Q:</a> @lens-core@ パッケージを個別に抜き出すつもりはありますか？ @build-depends@ リストには私が使わないものがいっぱいあります。
+
+*A:* これは一見すると大変筋の通った要求ですが、実際やってみるとあまり上手くいかないのです。実装するには @lens@ の基本機能を保とうとするだけでも多くの言語拡張が必要なのです。
+
+レンズやトラヴァーサルなどのための型やコンビネータをパッケージの他の部分から切り離すために必要な言語拡張を考えてみてください。lens を書くのにさえ @Rank2Types@ が必要なのです。指標付きレンズを扱うには @TypeFamilies@ が必要です。型の等価性の強制が無ければ、これらに対して型推論は使えないからです。 @Prism@ と @Iso@ を作り上げる頃には、山ほどの言語拡張を持ち込んでいるし、私たちは<a href="http://www.haskell.org/ghc/">栄光のグラスゴー Haskell コンパイラ (GHC)</a> と深い絆になっているのです。
+
+すでに @mtl@ などの数多くの依存関係へと引きずり込んだこれらのコンビネータを実装しながらこの機能を独立させるだけでもこれだけなのです。私たちは途中で大量の内部型――実際APIでユーザーに至る所で見せていて @Context@ や @Bazaar@ などのように便利なコモナドインスタンスを持つ型――を定義しなければなりません。こうするためには、これらを正しく実装したり、これらのインスタンスを孤児 (orphan) にしたり、機能を除いたりしなければなりません。
+
+私たちはすでに GHC と深い絆になっていて、 @makeLenses@ と @makeClassy@ のための Template Haskell のコードジェネレーターはライブラリを使いやすくするための鍵であるので、それらを直接基本パッケージに含めるというのは一理あります。それらを実装するには @containers@ への依存関係が伴います。
+
+@Control.Lens.Plated@ にあるコンビネータはいかなるトラヴァーサルを扱おうとする際に全般的に役立つので、私たちは内部的に @Plated@ を使います。
+
+h4. <a name="good-enough">Q:</a> @fclabels@ や @data-lens@ ではあなたにとって十分ではなかったのですか？
+
+*A:* lens 後からのほとんどはファン＝ラールホーフェンのレンズの概念の一般化のための取り組みに由来します。 @fclabels@, @data-lens@, @data-accessor@, @lenses@, @yall@ などのいずれもこのスタイルのレンズは提供しておらず、ほとんどはモナドなどの部分性の概念をレンズの中に押し込めることによって @lens@ の概念を一般化しようとしていました。このせいで、レンズを扱う意味があるようにしていた法則が利かなくなってしまったのです。
+
+レンズをこれらのライブラリのいずれに対して提供するにも、パッケージに対する依存が付きまとってしまうので、きちんと「中核的」な Haskell のパッケージがこれらにきちんとレンズを提供することは実に現実的でないか、あるいは不可能なのです。
+
+しかし、 @lens@ が使う流儀のレンズは @Prelude@ の関数を使って定義できるのです。レンズを<b>提供する</b>するのにも、単に使うのにも、依存関係は全くないのです！
+
+@lens@ が発足した当初、ファン＝ラールホーフェンのレンズ類を扱うためのいいライブラリは本当にありませんでした。 @lens-family@ はそのようなライブラリにしようとしていましたが、3つの別々のパッケージを扱わねばならず、Haskell 98 の @lens-family core@ パッケージとメインの @lens-family@ パッケージの間で同じ名前が使われていました。しかも、Haskell 98 の足枷までありました。そういうわけで、 @lens-family-core@ からのレンズを扱うためのコンビネータ―はほぼ、このパッケージによって提供されているか使われているレンズとしか互換性が無かったのです。
+
+ファン＝ラールホーフェンのレンズを採用しさらに一般化することで、厳格な法則を私たちのレンズの変種のそれぞれに持たせ、<b>かつ</b>よりよいユーザーエクスペリエンスを提供することができるようになります。なぜなら、ユーザーの手の届くほとんどすべてのレンズやプリズムやトラヴァーサルやアイソモーフィズムなどは、どんなコンビネータとも使えて、ただ「正しい動作をする」からです。以前のレンズのライブラリと違って、明示的な変換はほぼ完全に除かれ、コンビネータの組み合わせ論的爆発も一つ以上の軸に乗っている限り無くなったのです。
+
+***
+
+h3=. リソース
+
+h4. <a name="lens-resources">Q:</a> レンズ一般についてもっと学ぶには何を見たらいいですか？
+
+*A:* オンライン上にいくつものリソースがありますが、そのごく一部を挙げましょう。
+
+* Stack Overflow の <a href="http://stackoverflow.com/questions/5767129/lenses-fclabels-data-accessor-which-library-for-structure-access-and-mutatio/5769285#5769285">lenses, fclabels, data-accessor -- which library for structure access and mutation is better（構造へのアクセスや変化のためのライブラリである lens, fclabels, data-accessor のうちどれがいいか）</a> に対する最初の答えはレンズについてどのように考えるか、そして当時存在していたレンズライブラリの設計上のトレードオフの差異について、ある程度深く掘り下げています。
+
+* 筆者エドワード＝クメットは YouTube に <a href="https://www.youtube.com/watch?v=efv0SQNde5Q&list=PLEDE5BE0C69AF6CCE&feature=plcp">Lenses: A Functional Imperative（レンズ：関数的宣言型ライブラリ）</a> と題した、Scala のための Scalaz ライブラリで元々使われていたアプローチも扱っているプレゼンの動画をアップロードしています。スライドはオンラインで見られます。
+
+* <a href="https://www.youtube.com/watch?v=BiHH3LzKV04">セス＝タイシュー</a>はマイルス＝サビンの Scala の <a href="https://github.com/milessabin/shapeless">shapeless</a> ライブラリで提供された形のレンズについて卓越した入門プレゼンを発表しています。彼の話の亀の例は @examples/@ フォルダに入っています。
+
+* もし例によって学びたいのならば、 @examples/@ フォルダに手間暇かけた例があります。この中には、nandykins が @lens@ の様子を学ぶために書いたポンという遊べるゲームや、brainfuck のインタプリタが入っています。
+
+* このウィキの<a href="/kinokkory/lens-japanese/wiki/導出">導出</a>のページはファン＝ラールホーフェンのレンズがなぜ、どのようにこのように上手く合成するのかについての動機の一部を扱っています。
+
+* ラッセル＝オコナーは <a href="http://r6.ca/blog/20120623T104901Z.html">Polymorphic Update with van Laarhoven Lenses（ファン＝ラールホーフェンのレンズを使った多相的更新）</a>というブログ記事を書いています。この記事はエドワード＝クメットがブログ the Comonad.Reader で <a href="http://comonad.com/reader/2012/mirrored-lenses/">Mirrored Lenses（鏡張りのレンズ）</a>という記事を書いたきっかけでもあります。ここで扱っているアプローチの直接の先駆けとなったオコナーの記事についてはこの記事で取り上げています。
+
+* 私たちが使っているレンズの形態はもともとトゥワン＝ファン＝ラールホーフェンの <a href="http://twanvl.nl/blog/haskell/cps-functional-references">CPS based functional references（継続渡しスタイルベースの関数的参照）</a>という記事にそもそも由来しています。レンズや「関数的参照」についてのいくつかの記事が<a href="http://twanvl.nl/">彼のブログ</a>にあります。
+
+* 「ファン＝ラールホーフェン」レンズと言う用語はラッセル＝オコナーが<a href="http://arxiv.org/abs/1103.2841">Functor is to Lens as Applicative is to Biplate: Introducing Multiplate（関手とレンズとの関係はアプリカティヴと双プレートとの関係と同様である――多元プレートの導入）</a>で創り出しました。トラヴァーサルとして現在知られている概念は、鏡張りのレンズの投稿とラッセルの論文の語彙を混ぜることで「双プレート族 (biplate family)」として見ることもできます。
+
+* @Bazaar@ コモナドはトラヴァーサルを特徴づけて多くのコンビネータを実装するのにつかわれていますが、このコモナドはラッセルの <a href="http://arxiv.org/abs/1103.2841">Functor is to Lens as Applicative is to Biplate: Introducing Multiplate（関手とレンズとの関係はアプリカティヴと双プレートとの関係と同様である――多元プレートの導入）</a>のカルテシアンストアの指標付き版と等価な強さを持っています。カルテシアンストアをラッセルは他のどこでもクリーネストアと呼んでいます。この型の由来は、トゥワン＝ファン＝ラールホーフェンが <a href="http://twanvl.nl/blog/haskell/non-regular1">A non-regular data type challenge（非正則データ型の難問）</a>という記事で @FunList@ と呼んでいる型にまで遡ります。
+
+* レンズという名前はベンジャミン＝ピアスの<a href="http://www.cis.upenn.edu/~bcpierce/papers/index.shtml#Lenses">双方向プログラミングに関する著作</a>にまで遡ります。このパッケージのレンズの概念は、彼の「とてもよい振る舞いをするレンズ」という概念に対応しています。
+
+* それ以前にも「関数的参照」として知られる民間伝承のテクニックが関数プログラミング界にありました。
+** <a href="http://article.gmane.org/gmane.comp.lang.haskell.cafe/28094">http://article.gmane.org/gmane.comp.lang.haskell.cafe/28094</a>
+** <a href="http://twanvl.nl/blog/haskell/overloading-functional-references">http://twanvl.nl/blog/haskell/overloading-functional-references</a>
+** <a href="http://twanvl.nl/blog/haskell/References-Arrows-and-Categories">http://twanvl.nl/blog/haskell/References-Arrows-and-Categories</a>
+** <a href="http://twanvl.nl/blog/news/2011-05-19-lenses-talk">http://twanvl.nl/blog/news/2011-05-19-lenses-talk</a>
+** <a href="http://twanvl.nl/blog/haskell/isomorphism-lenses">http://twanvl.nl/blog/haskell/isomorphism-lenses</a>
+
+* ヤニス＝フォクトレンガーの<a href="http://link.springer.com/chapter/10.1007%2F978-3-642-32202-0_1">双方向プログラミングに関する著作</a>も関連しています。
+
+
+h4. <a name="bananas">Q:</a> このパッケージは "Bananas, Lenses, Envelopes and Barbed Wire" とどういう関係があるのですか？
+
+*A:* 関係ありません。
+
+エリック＝マイヤーらの <a href="http://eprints.eemcs.utwente.nl/7281/01/db-utwente-40501F46.pdf">Functional Programming with Bananas, Lenses, Envelopes and Barbed Wire（バナナ、レンズ、封筒、有刺鉄線を使った関数的プログラミング）</a>は素晴らしい論文ですが、まったくもって関係のないトピックに関するものです。
+
+この論文において彼らはカタモーフィズム（畳み込み）を「バナナ括弧」 @(|..|)@ の構文で表して定義していて、アナモーフィズム（展開）を「レンズ」 @[(..)]@ の構文で表して定義していて、それ以外にもいくつかの再帰スキームを定義しています。
+
+「バナナ括弧」という用語は今でも時々カタモーフィズムについて話す際に使われますが、他の記法に対する呼び名はほとんど流行りませんでした。彼らの言う「レンズ」と言うのはこの構文を指しているだけであり、このライブラリで使われているレンズの概念とは全く関係ありません。
+
+***
+
+h3=. 利用のガイドライン
+
+h4. <a name="using-getters">Q:</a> どのような場合に関数では無く Getter を定義したり使ったりすればいですか？
+
+*A:* 一般に @Getter@ に過ぎない値をわざわざ定義するべきではありません。たいてい単に関数を作り、 @to@ を使うか単純に最終結果を適用することによって、レンズかトラヴァーサルの鎖に落とし込むのがより良いやり方です。
+
+h4. <a name="lenscrafting">Q:</a> このパッケージ自体に依存せずレンズをビルドするにはどうすればいいですか？
+
+*A:* あなたのレンズを @base@ だけを使って定義することが可能かもしれませんし、 @profunctor@ と @contravariant@ のうちいずれかまたは両方に依存する必要があるかもしれません。より詳しいことは<a href="/kinokkory/lens-japanese/wiki/どうすれば lens に依存せずにレンズを書けるか？">どうすれば lens に依存せずにレンズを書けるか？</a>のページに書いてあります。
