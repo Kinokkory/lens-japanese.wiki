@@ -1,0 +1,1 @@
+このページは <a href="https://github.com/ekmett/lens/wiki/FAQ">https://github.com/ekmett/lens/wiki/FAQ</a> 10 Feb 2014 版の日本語訳です。
