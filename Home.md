@@ -1,1 +1,31 @@
-Welcome to the lens-japanese wiki!
+lens-japanese ウィキにようこそ。
+
+このウィキは https://github.com/ekmett/lens/wiki の日本語訳です。
+
+このページは自由に編集してくださって構いません。ぜひ翻訳にご協力ください。
+
+***
+
+あなたはいくつかの<a href="/ekmett/lens/wiki/Examples">例</a>から始めてもいいですし、<a href="/kinokkory/lens-japanese/wiki/概略">概略</a>から始めてもいいですし、<a href="/kinokkory/lens-japanese/wiki/オペレータ">オペレータ</a>の多くを扱うチートシートから始めてもいいでしょう。
+
+もしレンズの背後の設計に興味があるのなら、レンズの<a href="/kinokkory/lens-japanese/wiki/導出">導出</a>を掘り下げたいかもしれません。
+
+<a href="/kinokkory/lens-japanese/wiki/FAQ">FAQ</a> を充実させることで私たちを助けてください。
+
+以下の図はレンズの型の階層の中核の鍵となる演算の簡単な概略です。
+
+[![UML Diagram](https://s3.amazonaws.com/creately-published/h5nyo9ne1)](https://creately.com/diagram/h5nyo9ne1/QZ9UBOtw4AJWtmAKYK3wT8Mm1HM%3D)
+<!-- ![UML Diagram](https://github.com/ekmett/lens/wiki/images/Hierarchy.png) --> 
+
+コンタクトに関する情報
+----------------------
+
+貢献とバグレポートを歓迎します！どうか、ご自由にコンテンツを更新してください。このコンテンツは、私が思い出したときに更新するのではなく生きたドキュメントにする方がずっとずっと有用だからです。
+
+GitHub や IRC チャンネル (irc.freenode.net) の #haskell や #haskell-lens で私とコンタクトできます。
+
+―エドワード＝クメット
+
+***
+
+このページは <a href="https://github.com/ekmett/lens/wiki">https://github.com/ekmett/lens/wiki</a> 16 Dec 2012 版の日本語訳です。
