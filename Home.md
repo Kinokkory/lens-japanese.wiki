@@ -6,7 +6,7 @@ lens-japanese ウィキにようこそ。
 
 ***
 
-あなたはいくつかの<a href="/ekmett/lens/wiki/Examples">例</a>から始めてもいいですし、<a href="/kinokkory/lens-japanese/wiki/概略">概略</a>から始めてもいいですし、<a href="/kinokkory/lens-japanese/wiki/オペレータ">オペレータ</a>の多くを扱うチートシートから始めてもいいでしょう。
+あなたはいくつかの<a href="/kinokkory/lens-japanese/wiki/例">例</a>から始めてもいいですし、<a href="/kinokkory/lens-japanese/wiki/概略">概略</a>から始めてもいいですし、<a href="/kinokkory/lens-japanese/wiki/オペレータ">オペレータ</a>の多くを扱うチートシートから始めてもいいでしょう。
 
 もしレンズの背後の設計に興味があるのなら、レンズの<a href="/kinokkory/lens-japanese/wiki/導出">導出</a>を掘り下げたいかもしれません。
 
