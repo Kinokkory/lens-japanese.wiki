@@ -12,7 +12,7 @@ lens-japanese ウィキにようこそ。
 
 <a href="/kinokkory/lens-japanese/wiki/FAQ">FAQ</a> を充実させることで私たちを助けてください。
 
-以下の図はレンズの型の階層の中核の鍵となる演算の簡単な概略です。
+以下の図はレンズの型の織りなす階層の中核部分の重要演算を簡単にまとめたものです。
 
 [![UML Diagram](https://s3.amazonaws.com/creately-published/h5nyo9ne1)](https://creately.com/diagram/h5nyo9ne1/QZ9UBOtw4AJWtmAKYK3wT8Mm1HM%3D)
 <!-- ![UML Diagram](https://github.com/ekmett/lens/wiki/images/Hierarchy.png) --> 
@@ -20,7 +20,7 @@ lens-japanese ウィキにようこそ。
 コンタクトに関する情報
 ----------------------
 
-貢献とバグレポートを歓迎します！どうか、ご自由にコンテンツを更新してください。このコンテンツは、私が思い出したときに更新するのではなく生きたドキュメントにする方がずっとずっと有用だからです。
+貢献とバグレポートを歓迎します！ご自由にコンテンツを更新してください。このコンテンツは、私が思い出したときに更新するのではなく生きたドキュメントにする方がずっとずっと有用だからです。
 
 GitHub や IRC チャンネル (irc.freenode.net) の #haskell や #haskell-lens で私とコンタクトできます。
 
