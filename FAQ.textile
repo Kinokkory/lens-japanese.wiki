@@ -113,7 +113,7 @@ h4. <a name="using-getters">Q:</a> どのような場合に関数では無く @G
 
 h4. <a name="lenscrafting">Q:</a> このパッケージ自体に依存せずレンズをビルドするにはどうすればいいですか？
 
-*A:* あなたのレンズを @base@ だけを使って定義することが可能かもしれませんし、 @profunctors@ と @contravariant@ のうちいずれかまたは両方に依存する必要があるかもしれません。より詳しいことは<a href="/kinokkory/lens-japanese/wiki/どうすれば lens に依存せずにレンズを書けるか？">どうすれば lens に依存せずにレンズを書けるか？</a>のページに書いてあります。
+*A:* あなたのレンズを @base@ だけを使って定義することが可能かもしれませんし、 @profunctors@ と @contravariant@ のうちいずれかまたは両方に依存する必要があるかもしれません。より詳しいことは<a href="/Kinokkory/lens-japanese/wiki/lens-に依存せずにレンズを書く方法">lens に依存せずにレンズを書く方法</a>のページに書いてあります。
 
 ***
 
