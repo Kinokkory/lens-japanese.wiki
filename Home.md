@@ -1,16 +1,18 @@
 lens-japanese ウィキにようこそ。
 
-このウィキは https://github.com/ekmett/lens/wiki の日本語訳です。
+このウィキは https://github.com/ekmett/lens/wiki の日本語訳です。どうぞご活用ください。そして lens の世界に触れてみてください。
 
 このページは自由に編集してくださって構いません。ぜひ翻訳にご協力ください。
 
 ***
 
-あなたはいくつかの<a href="/kinokkory/lens-japanese/wiki/例">例</a>から始めてもいいですし、<a href="/kinokkory/lens-japanese/wiki/概略">概略</a>から始めてもいいですし、<a href="/kinokkory/lens-japanese/wiki/オペレータ">オペレータ</a>の多くを扱うチートシートから始めてもいいでしょう。
+lens ウィキにようこそ！
 
-もしレンズの背後の設計に興味があるのなら、レンズの<a href="/kinokkory/lens-japanese/wiki/導出">導出</a>を掘り下げたいかもしれません。
+いくつかの<a href="/kinokkory/lens-japanese/wiki/例">例</a>から読み始めたいでしょうか、<a href="/kinokkory/lens-japanese/wiki/概略">概略</a>から読み始めたいでしょうか、それとも<a href="/kinokkory/lens-japanese/wiki/オペレータ">オペレータ</a>の多くを扱うチートシートから読み始めたいでしょうか。
 
-<a href="/kinokkory/lens-japanese/wiki/FAQ">FAQ</a> を充実させることで私たちを助けてください。
+レンズの背後の設計に興味がある人は、レンズの<a href="/kinokkory/lens-japanese/wiki/導出">導出</a>を掘り下げたいかもしれません。
+
+<a href="/kinokkory/lens-japanese/wiki/FAQ">FAQ</a> を充実させることで私たちを手伝ってください。
 
 以下の図はレンズの型の織りなす階層の中核部分の重要演算を簡単にまとめたものです。
 
