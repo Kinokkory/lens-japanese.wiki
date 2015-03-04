@@ -1,0 +1,1 @@
+[Home に戻る](https://github.com/Kinokkory/lens-japanese/wiki)
